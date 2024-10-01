@@ -28,7 +28,10 @@ class FeedViewController: UIViewController {
         tableView.delegate = self
         tableView.dataSource = self
         tableView.allowsSelection = false
-
+        
+        // Refresh icon
+        refreshControl.attributedTitle = NSAttributedString(string: "Fetching Posts...", attributes: [.foregroundColor: UIColor.blue])
+            refreshControl.tintColor = UIColor.blue  // Color of the spinner
         tableView.refreshControl = refreshControl
         refreshControl.addTarget(self, action: #selector(onPullToRefresh), for: .valueChanged)
     }
@@ -58,7 +61,7 @@ class FeedViewController: UIViewController {
             .include("user")
             .order([.descending("createdAt")])
             .where("createdAt" >= yesterdayDate) // <- Only include results created yesterday onwards
-            .limit(10) // <- Limit max number of returned posts to 10
+            .limit(100) // <- Limit max number of returned posts to 10
 
         // Find and return posts that meet query criteria (async)
         query.find { [weak self] result in
@@ -81,11 +84,12 @@ class FeedViewController: UIViewController {
     }
 
     @objc private func onPullToRefresh() {
-        refreshControl.beginRefreshing()
-        queryPosts { [weak self] in
-            self?.refreshControl.endRefreshing()
+            refreshControl.beginRefreshing()
+            queryPosts { [weak self] in
+                self?.refreshControl.endRefreshing()
+            }
         }
-    }
+
 
     private func showConfirmLogoutAlert() {
         let alertController = UIAlertController(title: "Log out of \(User.current?.username ?? "current account")?", message: nil, preferredStyle: .alert)

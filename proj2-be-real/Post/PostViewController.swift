@@ -19,6 +19,8 @@ class PostViewController: UIViewController {
     @IBOutlet weak var shareButton: UIBarButtonItem!
     @IBOutlet weak var captionTextField: UITextField!
     @IBOutlet weak var previewImageView: UIImageView!
+    @IBOutlet weak var locationTextField: UITextField!
+
 
     private var pickedImage: UIImage?
 
@@ -74,6 +76,7 @@ class PostViewController: UIViewController {
         // Set properties
         post.imageFile = imageFile
         post.caption = captionTextField.text
+        post.location = locationTextField.text
 
         // Set the user as the current user
         post.user = User.current

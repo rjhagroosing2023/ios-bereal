@@ -23,8 +23,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         //   - App Settings tab -> Security & Keys -> App Keys -> applicationId + clientKey
         //   - App Settings tab -> App Management -> Parse API Address
         // https://github.com/parse-community/Parse-Swift/blob/main/ParseSwift.playground/Sources/Common.swift
-        ParseSwift.initialize(applicationId: "x0FnpqIFkSQTWrAQYS1cm0CLJhpGiCYMqiivEWPu",
-                              clientKey: "pqKzLlNbz0Kxo348E8mKNM2oLKF3ZStBWwXpqu5p",
+        ParseSwift.initialize(applicationId: "leiD076T9YssdLAfqQ6QPOcVuZNgxTdXS6qUG1dn",
+                              clientKey: "v2mzIx5Q8w1RFYPpBf7bo6v57ihg2aFe7y7bsbfA",
                               serverURL: URL(string: "https://parseapi.back4app.com")!)
 
         // TODO: Pt 1: - Instantiate and save a test parse object to your server
