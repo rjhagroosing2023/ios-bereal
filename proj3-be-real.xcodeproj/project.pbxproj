@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AB0A73052CBF2E52006394F7 /* UIImage+Metadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0A73042CBF2E52006394F7 /* UIImage+Metadata.swift */; };
+		AB0A73092CBF527F006394F7 /* Comment.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0A73082CBF527F006394F7 /* Comment.swift */; };
 		CB13E51F2913A16C008F45BB /* PostCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB13E51E2913A16C008F45BB /* PostCell.swift */; };
 		CB13E5212913B10B008F45BB /* DateFormatter+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB13E5202913B10B008F45BB /* DateFormatter+Extensions.swift */; };
 		CB69974E2910F705007EDA6B /* Filmotype-Jade.otf in Resources */ = {isa = PBXBuildFile; fileRef = CB69974C2910F704007EDA6B /* Filmotype-Jade.otf */; };
@@ -27,6 +29,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		AB0A73042CBF2E52006394F7 /* UIImage+Metadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage+Metadata.swift"; sourceTree = "<group>"; };
+		AB0A73082CBF527F006394F7 /* Comment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Comment.swift; sourceTree = "<group>"; };
 		CB13E51E2913A16C008F45BB /* PostCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostCell.swift; sourceTree = "<group>"; };
 		CB13E5202913B10B008F45BB /* DateFormatter+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DateFormatter+Extensions.swift"; sourceTree = "<group>"; };
 		CB69974C2910F704007EDA6B /* Filmotype-Jade.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Filmotype-Jade.otf"; sourceTree = "<group>"; };
@@ -89,6 +93,7 @@
 			isa = PBXGroup;
 			children = (
 				CB13E5202913B10B008F45BB /* DateFormatter+Extensions.swift */,
+				AB0A73042CBF2E52006394F7 /* UIImage+Metadata.swift */,
 				CBE7284F293741370005CA57 /* ViewController+Extensions.swift */,
 			);
 			path = Extensions;
@@ -105,7 +110,7 @@
 		CB73D388290E3B4A00C12538 = {
 			isa = PBXGroup;
 			children = (
-				CB73D393290E3B4A00C12538 /* proj2-be-real */,
+				CB73D393290E3B4A00C12538 /* proj3-be-real */,
 				CB73D392290E3B4A00C12538 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -118,7 +123,7 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		CB73D393290E3B4A00C12538 /* proj2-be-real */ = {
+		CB73D393290E3B4A00C12538 /* proj3-be-real */ = {
 			isa = PBXGroup;
 			children = (
 				CB73D394290E3B4A00C12538 /* AppDelegate.swift */,
@@ -134,7 +139,7 @@
 				CB73D3A2290E3B4C00C12538 /* Info.plist */,
 				CB6997472910E7E3007EDA6B /* Fonts */,
 			);
-			path = "proj2-be-real";
+			path = "proj3-be-real";
 			sourceTree = "<group>";
 		};
 		CB7896FB29371C2300635932 /* Models */ = {
@@ -142,6 +147,7 @@
 			children = (
 				CB7896FC29371C3C00635932 /* User.swift */,
 				CB7896FE29371C4900635932 /* Post.swift */,
+				AB0A73082CBF527F006394F7 /* Comment.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -185,7 +191,7 @@
 					};
 				};
 			};
-			buildConfigurationList = CB73D38C290E3B4A00C12538 /* Build configuration list for PBXProject "proj2-be-real" */;
+			buildConfigurationList = CB73D38C290E3B4A00C12538 /* Build configuration list for PBXProject "proj3-be-real" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -234,6 +240,8 @@
 				CB6997532911354B007EDA6B /* FeedViewController.swift in Sources */,
 				CB7896FD29371C3C00635932 /* User.swift in Sources */,
 				CB6997512911044D007EDA6B /* SignUpViewController.swift in Sources */,
+				AB0A73092CBF527F006394F7 /* Comment.swift in Sources */,
+				AB0A73052CBF2E52006394F7 /* UIImage+Metadata.swift in Sources */,
 				CB13E5212913B10B008F45BB /* DateFormatter+Extensions.swift in Sources */,
 				CB73D397290E3B4A00C12538 /* SceneDelegate.swift in Sources */,
 				CB7896FF29371C4900635932 /* Post.swift in Sources */,
@@ -385,7 +393,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = MA6H73S726;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "proj2-be-real/Info.plist";
+				INFOPLIST_FILE = "proj3-be-real/Info.plist";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
@@ -413,7 +421,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = MA6H73S726;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "proj2-be-real/Info.plist";
+				INFOPLIST_FILE = "proj3-be-real/Info.plist";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
@@ -435,7 +443,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		CB73D38C290E3B4A00C12538 /* Build configuration list for PBXProject "proj2-be-real" */ = {
+		CB73D38C290E3B4A00C12538 /* Build configuration list for PBXProject "proj3-be-real" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				CB73D3A3290E3B4C00C12538 /* Debug */,

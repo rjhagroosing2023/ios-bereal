@@ -43,17 +43,7 @@ class FeedViewController: UIViewController {
     }
 
     private func queryPosts(completion: (() -> Void)? = nil) {
-        // TODO: Pt 1 - Query Posts
-        // https://github.com/parse-community/Parse-Swift/blob/3d4bb13acd7496a49b259e541928ad493219d363/ParseSwift.playground/Pages/2%20-%20Finding%20Objects.xcplaygroundpage/Contents.swift#L66
-
-        // 1. Create a query to fetch Posts
-        // 2. Any properties that are Parse objects are stored by reference in Parse DB and as such need to explicitly use `include_:)` to be included in query results.
-        // 3. Sort the posts by descending order based on the created at date
-        // 4. TODO: Pt 2 - Only include results created yesterday onwards
-        // 5. TODO: Pt 2 - Limit max number of returned posts
         
-        // Get the date for yesterday. Adding (-1) day is equivalent to subtracting a day.
-        // NOTE: `Date()` is the date and time of "right now".
         let yesterdayDate = Calendar.current.date(byAdding: .day, value: (-1), to: Date())!
 
                            
@@ -61,7 +51,7 @@ class FeedViewController: UIViewController {
             .include("user")
             .order([.descending("createdAt")])
             .where("createdAt" >= yesterdayDate) // <- Only include results created yesterday onwards
-            .limit(100) // <- Limit max number of returned posts to 10
+            .limit(10) // <- Limit max number of returned posts to 10
 
         // Find and return posts that meet query criteria (async)
         query.find { [weak self] result in

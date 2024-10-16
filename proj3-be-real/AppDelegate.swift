@@ -10,8 +10,10 @@ import UIKit
 // TODO: Pt 1 - Import Parse Swift
 import ParseSwift
 
+import UserNotifications // Import UserNotifications
+
 @main
-class AppDelegate: UIResponder, UIApplicationDelegate {
+class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterDelegate {
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Override point for customization after application launch.
@@ -23,9 +25,58 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         //   - App Settings tab -> Security & Keys -> App Keys -> applicationId + clientKey
         //   - App Settings tab -> App Management -> Parse API Address
         // https://github.com/parse-community/Parse-Swift/blob/main/ParseSwift.playground/Sources/Common.swift
-        ParseSwift.initialize(applicationId: "leiD076T9YssdLAfqQ6QPOcVuZNgxTdXS6qUG1dn",
-                              clientKey: "v2mzIx5Q8w1RFYPpBf7bo6v57ihg2aFe7y7bsbfA",
+        ParseSwift.initialize(applicationId: "wzD3q07kp4tCfKLb5Qg3ecF4uVMTSS0YBIsWdD5q",
+                              clientKey: "4Qevww66Ti6iSnUp18sfnVuXqTPxGnAUJPMe96se",
                               serverURL: URL(string: "https://parseapi.back4app.com")!)
+        
+        // Request notification permission
+                UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { granted, error in
+                    if granted {
+                        print("Notification permission granted.")
+                        // Schedule the reminder notification
+                        self.schedulePostReminderNotification()
+                    } else if let error = error {
+                        print("Error requesting notification permission: \(error.localizedDescription)")
+                    }
+                }
+        
+        // Set the notification center delegate to self
+               UNUserNotificationCenter.current().delegate = self
+
+                return true
+            }
+
+            // Function to schedule the reminder notification
+            func schedulePostReminderNotification() {
+                let content = UNMutableNotificationContent()
+                content.title = "Reminder"
+                content.body = "Don't forget to make a new post!"
+                content.sound = .default
+                
+                // Set a trigger for 24 hours from now
+                let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 0.1, repeats: false)
+                
+                // Create a request to add the notification
+                let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
+                
+                // Add the notification to the current notification center
+                UNUserNotificationCenter.current().add(request) { error in
+                    if let error = error {
+                        print("Error adding notification: \(error.localizedDescription)")
+                    }
+                }
+            }
+    
+    // UNUserNotificationCenterDelegate method to show notifications when the app is in the foreground
+        func userNotificationCenter(_ center: UNUserNotificationCenter,
+                                    willPresent notification: UNNotification,
+                                    withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+            // Display the notification banner and sound even if the app is in the foreground
+            completionHandler([.banner, .sound])
+        }
+
+        
+        
 
         // TODO: Pt 1: - Instantiate and save a test parse object to your server
         // https://github.com/parse-community/Parse-Swift/blob/3d4bb13acd7496a49b259e541928ad493219d363/ParseSwift.playground/Pages/1%20-%20Your%20first%20Object.xcplaygroundpage/Contents.swift#L121
@@ -45,8 +96,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 //            }
 //        }
 
-        return true
-    }
+
 
     // MARK: UISceneSession Lifecycle
 
